@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:15432/appdb
+    username: appuser
+    password: apppwd123
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "Y8kz6d9hQf4S1a3xE2o9bXl+CmzH5rQ7V0Jt8pWy4nI="
+    issuer: "api"
+    expiration-minutes: 60
