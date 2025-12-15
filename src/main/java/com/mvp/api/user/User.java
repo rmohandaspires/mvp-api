@@ -33,6 +33,7 @@ public class User implements UserDetails {
     @Column(nullable = false, length = 100)
     private String password;
 
+    @Builder.Default
     @Column(nullable = false)
     private boolean enabled = true;
 

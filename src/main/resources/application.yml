@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:15432/appdb
-    username: appuser
-    password: apppwd123
+    url: ${DB_URL:jdbc:postgresql://localhost:15432/appdb}
+    username: ${DB_USERNAME:appuser}
+    password: ${DB_PASSWORD:apppwd123}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -11,12 +11,18 @@ spring:
   flyway:
     enabled: true
     baseline-on-migrate: true
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 app:
   jwt:
-    secret: "Y8kz6d9hQf4S1a3xE2o9bXl+CmzH5rQ7V0Jt8pWy4nI="
+    secret: ${JWT_SECRET:Y8kz6d9hQf4S1a3xE2o9bXl+CmzH5rQ7V0Jt8pWy4nI=}
     issuer: "api"
     expiration-minutes: 60
