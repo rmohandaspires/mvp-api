@@ -5,6 +5,7 @@ import com.mvp.api.application.usuario.UsuarioService;
 import com.mvp.api.application.usuario.dto.UsuarioCadastroDTO;
 import com.mvp.api.application.usuario.dto.UsuarioResponseDTO;
 import com.mvp.api.application.usuario.dto.UsuarioUpdateDTO;
+import com.mvp.api.security.JwtService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -38,6 +39,9 @@ class UsuarioControllerTest {
 
     @MockBean
     private UsuarioService usuarioService;
+
+    @MockBean
+    private JwtService jwtService;
 
     @Test
     void deveCadastrarUsuarioComSucesso() throws Exception {
